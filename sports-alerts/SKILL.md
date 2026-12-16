@@ -1,6 +1,6 @@
 ---
 name: sports-alerts
-description: Weekly sports digest and 5-minute event reminders via Telegram — F1, cycling, NFL, Hapoel Tel Aviv (soccer & basketball), NBA (Deni Avdia).
+description: Weekly sports digest and 5-minute event reminders via Telegram — F1, cycling, cyclo-cross World Cup, NFL, Hapoel Tel Aviv (soccer & basketball), NBA (Deni Avdia).
 version: 1.0.0
 license: MIT
 metadata:
@@ -22,6 +22,7 @@ All messages are sent in Hebrew. Tables are wrapped in triple-backtick code bloc
 |---|---|---|
 | Formula 1 | ESPN API | Race, Qualifying, Sprint Race (configurable) |
 | UCI WorldTour cycling | TNT Sports / Wikipedia | Per-stage times + 5-min reminder (Wikipedia fallback) |
+| UCI Cyclo-cross World Cup | Wikipedia season page | Elite women + men; dates only, so start times come from `config.yaml` (estimated) |
 | NFL | ESPN API | Filtered by Israel midnight cutoff (configurable) |
 | Hapoel Tel Aviv soccer | ESPN API (Israeli Premier League) | |
 | Hapoel Tel Aviv basketball | Sofascore API | |
@@ -76,6 +77,9 @@ sports:
     max_local_hour: 24    # midnight Israel cutoff; set to 25 to allow 1 AM games
   cycling:
     reminder: true        # per-stage 5-min reminders (requires TNT Sports to be reachable)
+  cyclocross:
+    categories: [women, men]
+    start_times: {women: "13:30", men: "15:00"}   # Europe/Brussels — check vs the race programme
 ```
 
 ## Install

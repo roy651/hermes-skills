@@ -59,6 +59,14 @@ sports:
     enabled: true
     reminder: true           # per-stage times from TNT Sports; fallback digest-only
 
+  cyclocross:
+    enabled: true            # UCI Cyclo-cross World Cup (Wikipedia calendar)
+    categories: [women, men] # elite races
+    start_times:             # Europe/Brussels; the calendar has dates only
+      women: "13:30"
+      men: "15:00"
+    reminder: true
+
   nfl:
     enabled: true
     max_local_hour: 24

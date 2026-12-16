@@ -11,6 +11,7 @@ DAY_NAMES_HE = {0: "שני", 1: "שלישי", 2: "רביעי", 3: "חמישי", 
 SPORT_EMOJI = {
     "f1": "🏎️",
     "cycling": "🚴",
+    "cyclocross": "🚵",
     "nfl": "🏈",
     "hapoel_soccer": "⚽",
     "hapoel_basketball": "🏀",

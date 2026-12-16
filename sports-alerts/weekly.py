@@ -8,6 +8,7 @@ import yaml
 from fetchers.base import Event, TZ_IL, DAY_NAMES_HE, SPORT_EMOJI
 from fetchers.espn import ESPNFetcher
 from fetchers.cycling import CyclingFetcher
+from fetchers.cyclocross import CyclocrossFetcher
 from fetchers.sofascore import SofascoreFetcher
 from fetchers.sport5 import Sport5Fetcher
 import notifier
@@ -54,7 +55,13 @@ def fetch_all(cfg: dict, start: datetime, end: datetime) -> list[Event]:
         events += cyc
         print(f"[weekly] cycling: {len(cyc)} events")
 
-    # 4. Sofascore (Hapoel basketball) — currently blocked, kept as no-op
+    # 4. Cyclo-cross — UCI World Cup calendar (Wikipedia, dates only)
+    if sports_cfg.get("cyclocross", {}).get("enabled"):
+        cx = CyclocrossFetcher(sports_cfg["cyclocross"]).fetch_week(start, end)
+        events += cx
+        print(f"[weekly] cyclocross: {len(cx)} events")
+
+    # 5. Sofascore (Hapoel basketball) — currently blocked, kept as no-op
     if sports_cfg.get("hapoel_basketball", {}).get("enabled"):
         try:
             sfs = SofascoreFetcher(sports_cfg["hapoel_basketball"]).fetch_week(start, end)
